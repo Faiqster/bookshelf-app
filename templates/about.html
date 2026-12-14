@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="card" id="about-content">
+  <h1>About BookShelf</h1>
+  <p>BookShelf is a simple personal library manager. You can add, view, edit, search and delete books.</p>
+  <p>It is built with <strong>Python Flask</strong> and stores its data in a <strong>MySQL</strong> database.
+     Both run as Docker containers, deployed and tested automatically by a Jenkins pipeline on AWS EC2.</p>
+</div>
+{% endblock %}

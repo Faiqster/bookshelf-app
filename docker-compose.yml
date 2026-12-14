@@ -1,0 +1,38 @@
+name: bookshelf
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: bookshelf-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: bookshelf
+      MYSQL_USER: bookshelf
+      MYSQL_PASSWORD: bookshelf
+      MYSQL_ROOT_PASSWORD: bookshelf-root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ubookshelf", "-pbookshelf"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: .
+    image: bookshelf-web:latest
+    container_name: bookshelf-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: bookshelf
+      DB_PASSWORD: bookshelf
+      DB_NAME: bookshelf
+    ports:
+      - "80:5000"
+
+volumes:
+  db_data:

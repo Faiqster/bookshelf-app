@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BookShelf{% endblock %} | BookShelf</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" id="brand" href="{{ url_for('index') }}">📚 BookShelf</a>
+    <a id="nav-home" href="{{ url_for('index') }}">Home</a>
+    <a id="nav-add" href="{{ url_for('add_book') }}">Add Book</a>
+    <a id="nav-about" href="{{ url_for('about') }}">About</a>
+  </nav>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">BookShelf &middot; DevOps Assignment 3 &middot; Flask + MySQL</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f6f5f2; color: #222; }
+.nav { display: flex; gap: 20px; align-items: center; padding: 14px 32px; background: #2d3e50; }
+.nav a { color: #e8edf2; text-decoration: none; }
+.nav .brand { font-weight: 700; font-size: 1.2rem; margin-right: auto; }
+.container { max-width: 900px; margin: 32px auto; padding: 0 16px; }
+.header-row { display: flex; justify-content: space-between; align-items: center; }
+.badge { background: #2d3e50; color: #fff; border-radius: 12px; padding: 2px 10px; font-size: .9rem; vertical-align: middle; }
+.btn { background: #2d6cdf; color: #fff; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; text-decoration: none; font-size: .95rem; }
+.btn-danger { background: #c0392b; }
+.search { display: flex; gap: 8px; margin: 16px 0; align-items: center; }
+.search input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+table.books { width: 100%; border-collapse: collapse; background: #fff; }
+table.books th, table.books td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+.card { background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card label { display: block; margin-top: 12px; font-weight: 600; }
+.card input, .card select { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
+.inline { display: inline; }
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+.flash-success { background: #e3f6e8; color: #1e6b34; }
+.flash-error { background: #fde8e6; color: #9b2c1f; }
+.empty, .muted { color: #777; }
+.footer { text-align: center; color: #888; padding: 24px; font-size: .85rem; }

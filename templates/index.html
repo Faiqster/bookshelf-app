@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="header-row">
+  <h1>My Library <span class="badge" id="book-count">{{ total }}</span></h1>
+  <a class="btn" id="add-book-btn" href="{{ url_for('add_book') }}">+ Add Book</a>
+</div>
+
+<form class="search" id="search-form" method="get" action="{{ url_for('index') }}">
+  <input type="text" name="q" id="search-input" placeholder="Search by title or author" value="{{ q }}">
+  <button type="submit" id="search-btn" class="btn">Search</button>
+  {% if q %}<a id="clear-search" href="{{ url_for('index') }}">Clear</a>{% endif %}
+</form>
+
+{% if books %}
+<table class="books" id="books-table">
+  <thead><tr><th>Title</th><th>Author</th><th>Year</th><th>Genre</th><th></th></tr></thead>
+  <tbody>
+  {% for b in books %}
+    <tr class="book-row" data-id="{{ b.id }}">
+      <td class="book-title"><a href="{{ url_for('view_book', book_id=b.id) }}">{{ b.title }}</a></td>
+      <td class="book-author">{{ b.author }}</td>
+      <td class="book-year">{{ b.year or '' }}</td>
+      <td class="book-genre">{{ b.genre }}</td>
+      <td><a class="view-link" href="{{ url_for('view_book', book_id=b.id) }}">View</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty" id="empty-message">{% if q %}No books found matching "{{ q }}".{% else %}Your shelf is empty. Add your first book!{% endif %}</p>
+{% endif %}
+{% endblock %}
